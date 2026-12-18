@@ -1,0 +1,11 @@
+<resources>
+  <style name="InboxTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorAccent">#2455D7</item>
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowBackground">#F5F8FE</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#F5F8FE</item>
+    <item name="android:navigationBarColor">#F5F8FE</item>
+    <item name="android:windowLightNavigationBar">true</item>
+  </style>
+</resources>

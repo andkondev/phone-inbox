@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>Phone Inbox</title>
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#152340;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(100%,476px);margin:auto;padding:26px 20px 40px}header,.device,.line{display:flex;align-items:center;gap:10px}
+header{font-weight:730;font-size:20px;letter-spacing:-.6px;margin:0 0 28px}header img{width:36px;border-radius:11px}
+#state{margin-left:auto;font-size:13px;letter-spacing:0;color:#516081;background:#e5eaf3;border-radius:30px;padding:5px 11px}
+#state.ok{color:#07684d;background:#d8f5eb}#state.ok:before{content:"";display:inline-block;width:7px;height:7px;background:#0e9970;border-radius:50%;margin-right:6px;vertical-align:2px}
+section{background:white;border:1px solid #e0e6f2;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 7px 20px #263d7c09}
+.art{width:155px;display:block;margin:3px auto 14px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.25}p{color:#566580;font-size:15px;margin:8px 0 20px}
+button,input{font:inherit;width:100%;border-radius:14px;min-height:54px}
+button{font-weight:650;color:white;background:#2657da;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px}
+button:active{background:#173eac}button:disabled{background:#607dbd}input{border:1px solid #abb9d7;text-align:center;letter-spacing:2px;font-size:19px;margin-bottom:12px}
+small{display:block;color:#596885;margin-top:13px;font-size:13px}.device{text-align:left;gap:14px;padding:20px 4px;color:#546482;font-size:14px}.device strong{display:block;color:#1a2d4e;font-size:16px}
+#message{color:#ad3126;font-size:15px;font-weight:600;margin:14px 0 0}#message:empty{display:none}
+h2{font-size:17px;letter-spacing:-.25px;padding:12px 0}ul{list-style:none;padding:0;margin:0}
+li{margin-bottom:9px;border:1px solid #e0e6f2;background:white;padding:13px 16px;border-radius:14px;overflow-wrap:anywhere;font-weight:600;font-size:15px}
+li span{display:block;color:#53637f;font-size:14px;font-weight:400}li.good span{color:#067354}li.bad span{color:#ad3126}progress{width:100%;height:6px;accent-color:#2657da}
+[hidden]{display:none!important}@media(max-height:680px){main{padding-top:16px}header{margin-bottom:16px}.art{width:112px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/icon.png" alt="">Phone Inbox<span id="state">Connecting</span></header>
+<section>
+<svg class="art" viewBox="0 0 180 135" aria-hidden="true">
+<ellipse cx="90" cy="120" rx="66" ry="7" fill="#e5edff"/>
+<path fill="#1e49bc" d="M25 108V41q0-8 8-8h36l12 12h65q9 0 9 9v54q0 10-10 10H35q-10 0-10-10"/>
+<g transform="rotate(-12 90 55)"><rect x="49" y="12" width="76" height="82" rx="7" fill="#c5d8ff"/></g>
+<g transform="rotate(10 93 55)"><rect x="58" y="9" width="78" height="86" rx="7" fill="#fff" stroke="#dfe7fa"/><rect x="65" y="16" width="64" height="62" rx="3" fill="#b8e6ff"/><circle cx="111" cy="32" r="8" fill="#ffba4a"/><path fill="#38bca8" d="M65 56l19-19 36 38H65"/><path fill="#128b82" d="M78 75l33-29 18 15v14"/></g>
+<path fill="#4276f7" d="M25 111L18 71q-1-9 8-9h128q9 0 8 9l-7 40q-2 9-11 9H36q-9 0-11-9"/>
+<path d="M90 103V79m-10 10 10-10 10 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div id="pairing" hidden>
+<h1>Pair with your PC</h1>
+<p>Open <b>Pair Phone</b> on the PC desktop and enter the one-time code.</p>
+<form><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="0000 0000 0000" aria-label="Pairing code" maxlength="16" required>
+<button>Pair this device</button></form>
+</div>
+<div id="send" hidden>
+<h1>Send to your PC</h1>
+<p>Select photos, videos or any other files. They’ll send as soon as you choose them.</p>
+<input type="file" id="files" multiple hidden>
+<button id="choose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v7m-3.5-3.5h7"/></svg>Choose files</button>
+<small>Any file type · Up to 10 GB per file</small>
+</div>
+<div id="message" role="alert"></div>
+<button id="retry" hidden>Reconnect</button>
+</section>
+<div class="device"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><div>Saving to your PC<strong>Downloads</strong></div></div>
+<h2 id="summary" role="status" hidden></h2><ul id="results"></ul>
+</main>
+<script src="/client.js"></script>
+</body></html>

@@ -1,0 +1,3 @@
+cryptography>=46
+Pillow>=12
+segno==1.6.6
